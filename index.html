@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Observatorio Curricular · CESDE — Presentación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --magenta: #E6007E;
+    --magenta-dark: #b3005f;
+    --magenta-soft: #ff4fb0;
+    --ink: #1c1622;
+    --ink-2: #5b5566;
+    --mist: #faf6fb;
+    --line: rgba(230, 0, 126, 0.14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1200px 800px at 80% -10%, rgba(230,0,126,0.10), transparent 60%),
+                radial-gradient(1000px 700px at -10% 110%, rgba(255,79,176,0.10), transparent 55%),
+                #ffffff;
+    overflow: hidden;
+  }
+  h1, h2, h3, .font-head { font-family: 'Poppins', 'Inter', sans-serif; }
+
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column; justify-content: center;
+    padding: 6vh 8vw;
+    animation: fade .5s ease;
+  }
+  .slide.active { display: flex; }
+  @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--magenta);
+    background: rgba(230,0,126,0.08);
+    border: 1px solid var(--line);
+    padding: 6px 14px; border-radius: 999px;
+    width: fit-content; margin-bottom: 22px;
+  }
+  .dot-tag { width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); }
+
+  h1.title { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; }
+  h2.title { font-size: clamp(1.8rem, 4.2vw, 3.1rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 26px; }
+  .grad { background: linear-gradient(100deg, var(--magenta), var(--magenta-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1.05rem, 1.8vw, 1.45rem); color: var(--ink-2); line-height: 1.55; max-width: 60ch; margin-top: 18px; }
+
+  .grid { display: grid; gap: 18px; margin-top: 8px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .g2, .g3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 22px;
+    box-shadow: 0 10px 30px rgba(230,0,126,0.06);
+  }
+  .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .card p { font-size: 0.96rem; color: var(--ink-2); line-height: 1.5; }
+  .num {
+    flex: none; width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
+    color: #fff; font-weight: 800; font-size: 0.85rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pill {
+    font-size: 0.9rem; font-weight: 600; color: var(--magenta);
+    background: rgba(230,0,126,0.07); border: 1px solid var(--line);
+    padding: 9px 16px; border-radius: 999px;
+  }
+
+  .flow { display: flex; align-items: stretch; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .flow .step { flex: 1; min-width: 150px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(230,0,126,0.05); }
+  .flow .step b { display: block; font-family: 'Poppins', sans-serif; font-size: 0.98rem; margin-bottom: 4px; }
+  .flow .step span { font-size: 0.82rem; color: var(--ink-2); line-height: 1.4; }
+  .arrow { align-self: center; color: var(--magenta); opacity: 0.6; font-size: 1.4rem; }
+
+  .niveles { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 10px; }
+  @media (max-width: 820px){ .niveles{ grid-template-columns:1fr; } }
+  .nivel { border-radius: 18px; padding: 24px; color:#fff; box-shadow: 0 12px 30px rgba(230,0,126,0.18); }
+  .nivel:nth-child(1){ background: linear-gradient(140deg, #ff7ac1, var(--magenta)); }
+  .nivel:nth-child(2){ background: linear-gradient(140deg, var(--magenta), var(--magenta-dark)); }
+  .nivel:nth-child(3){ background: linear-gradient(140deg, var(--magenta-dark), #6c0040); }
+  .nivel small { font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.85; font-size:.72rem; }
+  .nivel h3 { font-size:1.5rem; margin:6px 0 8px; font-family:'Poppins',sans-serif; }
+  .nivel p { font-size:.92rem; line-height:1.45; opacity:.95; }
+
+  /* Portada */
+  .cover { text-align: left; }
+  .cover .badge-cesde { font-weight: 800; letter-spacing: .2em; color: var(--magenta); font-size: .9rem; }
+  .cover .author { margin-top: 34px; font-size: 1rem; color: var(--ink-2); }
+  .cover .author b { color: var(--ink); }
+
+  /* Navegación */
+  .nav { position: fixed; bottom: 22px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 20; }
+  .nav button {
+    border: 1px solid var(--line); background: #fff; color: var(--magenta);
+    width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    font-size: 1.2rem; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(230,0,126,0.12); transition: all .2s;
+  }
+  .nav button:hover { background: var(--magenta); color: #fff; transform: translateY(-2px); }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(230,0,126,0.22); cursor: pointer; transition: all .2s; }
+  .dots i.on { background: var(--magenta); transform: scale(1.25); }
+  .counter { position: fixed; top: 22px; right: 28px; font-size: .85rem; color: var(--ink-2); font-weight: 600; z-index: 20; }
+  .hint { position: fixed; top: 22px; left: 28px; font-size: .78rem; color: var(--ink-2); opacity:.7; z-index: 20; }
+  .foot { position: fixed; bottom: 24px; right: 28px; font-size: .72rem; color: var(--ink-2); opacity:.65; z-index: 20; }
+</style>
+</head>
+<body>
+<div class="counter"><span id="cur">1</span> / <span id="tot">9</span></div>
+<div class="hint">Use las flechas ← → para navegar</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1. Portada -->
+  <section class="slide active cover">
+    <span class="badge-cesde">CESDE</span>
+    <h1 class="title" style="margin-top:14px">Observatorio <span class="grad">Curricular</span></h1>
+    <p class="lead">Instrumento de construcción curricular para el programa Técnico Laboral como Asistente en Desarrollo de Software. Recoge, analiza y mejora la alineación del currículo con apoyo de inteligencia artificial.</p>
+    <div class="pills">
+      <span class="pill">Alineación curricular</span>
+      <span class="pill">Construcción colaborativa</span>
+      <span class="pill">Apoyo con IA</span>
+    </div>
+    <p class="author">Desarrollada por <b>Mg. Juan José Gallego Mesa</b>, docente del programa Desarrollo de Software.</p>
+  </section>
+
+  <!-- 2. Qué es -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> Qué es</span>
+    <h2 class="title">Una plataforma para <span class="grad">construir el currículo en equipo</span></h2>
+    <p class="lead">Reúne en un solo lugar la visión de los docentes, el planeador de cada materia y los referentes del sector, y los convierte en evidencia clara para tomar decisiones de mejora del programa.</p>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><h3><span class="num">1</span> Centraliza</h3><p>Aportes de docentes, planeadores semanales y fichas de cada submódulo en un mismo espacio.</p></div>
+      <div class="card"><h3><span class="num">2</span> Analiza</h3><p>Mide qué tan alineada está cada materia con el perfil de egreso y la demanda del sector.</p></div>
+      <div class="card"><h3><span class="num">3</span> Mejora</h3><p>Propone ajustes concretos al planeador y los aplica para ver el efecto en tiempo real.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. Concepto Consultor Tech -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> El concepto</span>
+    <h2 class="title">Del asistente al <span class="grad">Consultor Tech</span></h2>
+    <p class="lead">El egresado no solo programa: interpreta al cliente, diseña soluciones y acompaña su implementación. La formación avanza en tres niveles.</p>
+    <div class="niveles">
+      <div class="nivel"><small>Nivel I</small><h3>Intérprete</h3><p>Traduce los problemas y necesidades del cliente en soluciones lógicas.</p></div>
+      <div class="nivel"><small>Nivel II</small><h3>Arquitecto</h3><p>Diseña y construye soluciones técnicas funcionales y bien estructuradas.</p></div>
+      <div class="nivel"><small>Nivel III</small><h3>Socio Tecnológico</h3><p>Asesora, optimiza e integra tecnología con visión estratégica del negocio.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Módulos -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> Módulos</span>
+    <h2 class="title">Qué permite hacer, <span class="grad">pestaña por pestaña</span></h2>
+    <div class="grid g2">
+      <div class="card"><h3><span class="num">A</span> Ficha general</h3><p>Datos curriculares, gráfica de alineación, referencias normativas, definición colaborativa del consultor y sugerencias de mejora.</p></div>
+      <div class="card"><h3><span class="num">B</span> Aportes de saberes</h3><p>Cada docente registra su visión: comprensión del consultor, saber, saber-hacer y saber-ser.</p></div>
+      <div class="card"><h3><span class="num">C</span> Planeador semanal</h3><p>Las 18 semanas editables: temáticas, resultados de aprendizaje y horas; se exporta a Excel.</p></div>
+      <div class="card"><h3><span class="num">D</span> Integrador y Bootcamp</h3><p>Diseño del proyecto integrador y generación de bootcamps con agenda, entregables y rúbrica, con apoyo de IA.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Gráfica de alineación -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> El corazón del análisis</span>
+    <h2 class="title">La gráfica de <span class="grad">alineación curricular</span></h2>
+    <p class="lead">Cada materia se evalúa en cuatro dimensiones, en una escala de 0 a 100, mostradas en un radar interactivo. El puntaje no es un dato puesto a mano: se calcula y se explica.</p>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card"><h3>Perfil Consultor Tech</h3><p>Qué tanto forma la capacidad de interpretar, diseñar, comunicar y acompañar.</p></div>
+      <div class="card"><h3>Marco Nacional de Cualificaciones</h3><p>Correspondencia con saber, saber-hacer y saber-ser del nivel técnico.</p></div>
+      <div class="card"><h3>Empleabilidad</h3><p>Coincidencia con los enfoques más demandados del mercado e inserción laboral.</p></div>
+      <div class="card"><h3>Estrategia pedagógica</h3><p>Aprendizaje basado en proyectos, uso de IA, casos reales y evaluación por evidencias.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Tecnologías -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> Tecnología</span>
+    <h2 class="title">Qué tecnologías <span class="grad">integra</span></h2>
+    <p class="lead">Una arquitectura moderna, ligera y desplegada en la nube, pensada para ser rápida y mantenible.</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><h3>Interfaz</h3><p>React 19, Vite y Tailwind CSS para una experiencia fluida y responsiva.</p></div>
+      <div class="card"><h3>Servidor</h3><p>Funciones serverless en Vercel: sin servidores que mantener.</p></div>
+      <div class="card"><h3>Datos</h3><p>Base de datos MongoDB Atlas en la nube.</p></div>
+      <div class="card"><h3>Inteligencia artificial</h3><p>Modelos de lenguaje a través de Groq, integrados de forma segura.</p></div>
+      <div class="card"><h3>Exportación</h3><p>Generación de planeadores en Excel y propuestas en PDF.</p></div>
+      <div class="card"><h3>Despliegue</h3><p>Publicación continua en la web, accesible desde cualquier dispositivo.</p></div>
+    </div>
+  </section>
+
+  <!-- 7. La IA -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> Inteligencia artificial</span>
+    <h2 class="title">Qué IA usa y <span class="grad">cómo funciona</span></h2>
+    <p class="lead">La plataforma usa un modelo de lenguaje (a través de Groq) en modo determinista, para que sus resultados sean estables y reproducibles. La IA <b>apoya y audita</b>; el criterio del docente sigue siendo el centro.</p>
+    <div class="flow" style="margin-top:22px">
+      <div class="step"><b>1. Planeador</b><span>Se reúne el contenido real de las 18 semanas.</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>2. Evaluación con IA</b><span>La IA lee el contenido y puntúa cada competencia de 0 a 100.</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>3. Triangulación</b><span>Se combina con el criterio experto y los referentes del sector.</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>4. Radar</b><span>Se obtiene el puntaje ponderado por dimensión.</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><h3>Definición colaborativa</h3><p>La IA sintetiza los aportes del equipo en una definición única del consultor.</p></div>
+      <div class="card"><h3>Chequeo de sugerencias</h3><p>Indica a cuál de las cuatro componentes aporta cada propuesta de ajuste.</p></div>
+      <div class="card"><h3>Resultados estables</h3><p>El cálculo se guarda y solo se rehace si el planeador cambia.</p></div>
+    </div>
+  </section>
+
+  <!-- 8. Fuentes -->
+  <section class="slide">
+    <span class="kicker"><span class="dot-tag"></span> Respaldo</span>
+    <h2 class="title">Decisiones basadas en <span class="grad">evidencia</span></h2>
+    <p class="lead">El análisis se apoya en referentes oficiales y del sector, no en opiniones aisladas.</p>
+    <div class="pills" style="margin-top:26px">
+      <span class="pill">Marco Nacional de Cualificaciones (Decreto 1649 de 2021)</span>
+      <span class="pill">CUOC 2025 — DANE (ocupación 25120)</span>
+      <span class="pill">Estudio de Empleabilidad y Talento Digital · Cenisoft 2025</span>
+      <span class="pill">Testeo con 8 empresas del sector TI</span>
+      <span class="pill">Estructura didáctica FTCOCU-236</span>
+      <span class="pill">Panel de expertos de pertinencia</span>
+    </div>
+  </section>
+
+  <!-- 9. Cierre -->
+  <section class="slide cover">
+    <span class="badge-cesde">CESDE · Observatorio Curricular</span>
+    <h1 class="title" style="margin-top:14px">Un currículo <span class="grad">vivo</span> y en mejora continua</h1>
+    <p class="lead">Construido con la voz de los docentes, medido con evidencia y potenciado con inteligencia artificial al servicio de la formación.</p>
+    <p class="author">Desarrollada por <b>Mg. Juan José Gallego Mesa</b>, docente del programa Desarrollo de Software · CESDE.</p>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Anterior">&larr;</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Siguiente">&rarr;</button>
+</div>
+<div class="foot">Observatorio Curricular · CESDE</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const curEl = document.getElementById('cur');
+  const totEl = document.getElementById('tot');
+  let i = 0;
+  totEl.textContent = slides.length;
+
+  slides.forEach((_, idx) => {
+    const d = document.createElement('i');
+    d.addEventListener('click', () => go(idx));
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    dots.forEach((d, idx) => d.classList.toggle('on', idx === i));
+    curEl.textContent = i + 1;
+  }
+  document.getElementById('next').addEventListener('click', () => go(i + 1));
+  document.getElementById('prev').addEventListener('click', () => go(i - 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') go(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1);
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  go(0);
+</script>
+</body>
+</html>
